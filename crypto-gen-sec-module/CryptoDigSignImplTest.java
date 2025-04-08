@@ -1,14 +1,10 @@
 import java.security.*;
 import java.security.spec.*;
-import org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider;
-import org.bouncycastle.pqc.jcajce.interfaces.*;
-import org.bouncycastle.pqc.jcajce.spec.*;
-import org.bouncycastle.util.encoders.Hex;
+import javax.crypto.Cipher;
 
-public class BouncyCastleCrypto {
+public class CryptoDigSignImplTest {
     static {
-        
-        Security.addProvider(new BouncyCastleFipsProvider());
+        Security.addProvider(new org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider());
     }
 
     public static void main(String[] args) throws Exception {
@@ -29,7 +25,7 @@ public class BouncyCastleCrypto {
         cipher.init(Cipher.ENCRYPT_MODE, keyPair.getPublic());
         byte[] plaintext = "Hello, RSA!".getBytes();
         byte[] ciphertext = cipher.doFinal(plaintext);
-        System.out.println("Ciphertext: " + Hex.toHexString(ciphertext));
+        System.out.println("Ciphertext: " + org.bouncycastle.util.encoders.Hex.toHexString(ciphertext));
 
         cipher.init(Cipher.DECRYPT_MODE, keyPair.getPrivate());
         byte[] decrypted = cipher.doFinal(ciphertext);
@@ -47,11 +43,11 @@ public class BouncyCastleCrypto {
         byte[] message = "Hello, ECDSA!".getBytes();
         signature.update(message);
         byte[] sigBytes = signature.sign();
-        System.out.println("Signature: " + Hex.toHexString(sigBytes));
+        System.out.println("Signature: " + org.bouncycastle.util.encoders.Hex.toHexString(sigBytes));
 
         signature.initVerify(keyPair.getPublic());
         signature.update(message);
         boolean isValid = signature.verify(sigBytes);
         System.out.println("Signature Valid: " + isValid);
     }
-
+}

@@ -1,22 +1,23 @@
 # Filename: pqcrypto_dilithium_sign.py
 
-from pqcrypto.sign.dilithium2 import generate_keypair, sign, verify
+from dilithium import Dilithium2
 
 # Generate a public/private keypair
-public_key, private_key = generate_keypair()
+dilithium = Dilithium2()
+public_key, private_key = dilithium.keygen()
 
 # Message to be signed
 message = b"Hello, Post-Quantum Cryptography!"
 
 # Sign the message
-signature = sign(message, private_key)
+signature = dilithium.sign(message, private_key)
 
-print(f"Signature: {signature}")
+print(f"Signature: {signature.hex()}")
 
 # Verify the signature
-is_valid = verify(message, signature, public_key)
+is_valid = dilithium.verify(message, signature, public_key)
 
 if is_valid:
-    print("Signature is valid .")
+    print("Signature is valid.")
 else:
     print("Signature is invalid.")
